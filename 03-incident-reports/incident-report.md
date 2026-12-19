@@ -111,7 +111,26 @@ The available evidence indicates suspicious authentication activity, but does no
 ### Analyst Decision
 Investigate before making a final conclusion.
 
+## 10. MITRE ATT&CK Mapping
 
+### Potential Technique
+- **Technique ID:** T1110
+- **Technique Name:** Brute Force
+- **Tactic:** Credential Access
+
+### Supporting Evidence
+- Three failed login attempts were recorded against the account `alex`.
+- All three attempts used the same source IP address.
+- The activity may indicate attempted credential guessing.
+
+### Analyst Assessment
+This is a tentative mapping based on the available sample data. The evidence is insufficient to confirm a brute-force attack.
+
+### Confidence
+Low – additional evidence is required.
+
+### Investigation Note
+MITRE ATT&CK mapping helps classify suspicious behaviour. It does not independently prove that an attack occurred.
 
 
 
