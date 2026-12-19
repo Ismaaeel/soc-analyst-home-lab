@@ -30,5 +30,26 @@ Purpose: Find successful login events.
 - How SPL searches for specific Windows Event IDs.
 - How repeated failed logins may indicate suspicious activity.
 
+## Detection 2: Repeated Failed Login Attempts
+
+### Objective
+Identify accounts with three or more failed login attempts from the same IP address.
+
+### Splunk SPL
+index=main sourcetype=csv EventCode=4625
+| stats count as failed_attempts by TargetUserName SourceIp
+| where failed_attempts >= 3
+
+### Test Results
+- Account: alex
+- Source IP: 203.0.113.50
+- Failed attempts: 3
+- Result: Detection triggered successfully.
+
+### Analyst Interpretation
+Repeated failed logins may indicate password guessing or another authentication issue. Further investigation is required before deciding whether the activity is malicious.
+
+### Status
+Successfully tested using fictional sample data.
 ## Practical Experience
 These are example searches. They have not yet been executed against a live Splunk dataset.
