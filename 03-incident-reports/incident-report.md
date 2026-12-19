@@ -73,3 +73,31 @@ Splunk was used to search, filter, analyse and organise the security events.
 - User account creation monitoring
 - Security event timeline analysis
 - Incident reporting
+
+## 8. Further Investigation and Analyst Judgement
+
+### Additional Observations
+- Three failed login attempts occurred against alex.
+- A successful login was recorded after the failed attempts.
+- The successful login used a different source IP address.
+- A new account named jamie was created shortly afterwards.
+
+### Analyst Decision
+The activity is suspicious and requires further investigation. The available evidence does not confirm that the account was compromised.
+
+### Recommended Investigation
+- Contact the account owner to verify the successful login.
+- Review the source IP and login history.
+- Verify whether the new account was authorised.
+- Escalate if unauthorised activity is identified.
+
+### Investigation Status
+Open – further evidence required.
+
+
+
+
+
+
+
+
