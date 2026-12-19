@@ -94,6 +94,22 @@ The activity is suspicious and requires further investigation. The available evi
 ### Investigation Status
 Open – further evidence required.
 
+## 9. Tier 1 SOC Analyst Decision
+
+### Initial Response
+The analyst should contact the account owner to verify whether the login activity was legitimate.
+
+### Reasoning
+The available evidence indicates suspicious authentication activity, but does not confirm account compromise.
+
+### Next Actions
+- Verify the activity with the account owner.
+- Review authentication logs.
+- Check whether the new account was authorised.
+- Escalate if further evidence supports compromise.
+
+### Analyst Decision
+Investigate before making a final conclusion.
 
 
 
