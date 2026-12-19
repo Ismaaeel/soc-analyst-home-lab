@@ -124,6 +124,30 @@ Chronological event analysis using Splunk `sort` and `streamstats`.
 ### Status
 Tested successfully using fictional training data.
 
+## Detection 4 – Scheduled Splunk Alert
+
+### Alert Name
+Repeated Failed Login Attempts
+
+### Objective
+Detect three or more failed login attempts against the same account from the same source IP address.
+
+### Configuration
+- Alert type: Scheduled
+- Severity: Medium
+- Trigger condition: Number of results greater than 0
+- Trigger action: Add to Triggered Alerts
+- Status: Enabled
+
+### Test Evidence
+The underlying SPL detection search successfully identified three failed login attempts against the account `alex` from the same source IP address.
+
+### Analyst Assessment
+The alert is configured and enabled. A scheduled trigger has not yet been confirmed.
+
+### Status
+Configured and enabled – training environment.
+
 Further investigation is required. The available sample data does not prove account compromise or establish that the successful login was related to the failed attempts.
 
 ### Status
