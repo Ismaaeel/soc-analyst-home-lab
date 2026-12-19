@@ -49,6 +49,16 @@ index=main sourcetype=csv EventCode=4625
 ### Analyst Interpretation
 Repeated failed logins may indicate password guessing or another authentication issue. Further investigation is required before deciding whether the activity is malicious.
 
+## Splunk Alert: Repeated Failed Login Attempts
+
+- Alert name: Repeated Failed Login Attempts
+- Alert type: Scheduled
+- Severity: Medium
+- Trigger condition: Number of Results > 0
+- Action: Add to Triggered Alerts
+- Status: Enabled
+- Test data: Fictional Windows security events
+
 ### Status
 Successfully tested using fictional sample data.
 ## Practical Experience
