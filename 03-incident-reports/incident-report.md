@@ -1,0 +1,75 @@
+# SOC Incident Investigation Report
+
+## 1. Incident Overview
+
+**Incident title:** Multiple Failed Login Attempts and User Account Creation
+
+**Tool used:** Splunk Enterprise 10.2.3
+
+**Data source:** windows_security_events_clean.csv
+
+**Investigation type:** Windows security event log analysis
+
+**Environment:** Simulated SOC training lab
+
+## 2. Objective
+
+Investigate Windows security events to identify suspicious login activity and unexpected user account creation.
+
+## 3. Findings
+
+### Finding 1: Multiple failed login attempts
+
+- Event ID: 4625
+- Target account: alex
+- Source IP: 203.0.113.50
+- Failed attempts: 3
+- Time range: 09:03–09:05
+
+### Finding 2: Successful logins
+
+- Event ID: 4624
+- Account: alex
+- Source IP: 192.168.1.10
+- Login times: 09:00 and 09:08
+
+### Finding 3: New user account created
+
+- Event ID: 4720
+- Account created: jamie
+- Source IP field: 192.168.1.10
+- Time: 09:10
+
+## 4. Analysis
+
+The logs show three consecutive failed login attempts against the account alex, followed by a successful login.
+
+A new account named jamie was subsequently created.
+
+These events deserve further investigation. However, the available data does not prove that the failed attempts caused the successful login or that the new account was created maliciously.
+
+## 5. Recommended Actions
+
+1. Verify whether the failed login attempts were expected.
+2. Check whether the account alex belongs to an authorised user.
+3. Confirm whether creation of the jamie account was approved.
+4. Review additional Windows security logs for account activity.
+5. Escalate if unauthorised activity is confirmed.
+
+## 6. Conclusion
+
+The investigation identified three failed login attempts, two successful login events, and one user account creation event.
+
+Splunk was used to search, filter, analyse and organise the security events.
+
+**Final assessment:** Further investigation required. No confirmed compromise based on the available training data.
+
+## 7. Skills Demonstrated
+
+- Splunk Enterprise
+- Search Processing Language (SPL)
+- Windows Security Event IDs
+- Failed login investigation
+- User account creation monitoring
+- Security event timeline analysis
+- Incident reporting
