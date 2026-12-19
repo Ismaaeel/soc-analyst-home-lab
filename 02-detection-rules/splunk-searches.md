@@ -63,3 +63,34 @@ Repeated failed logins may indicate password guessing or another authentication 
 Successfully tested using fictional sample data.
 ## Practical Experience
 These are example searches. They have not yet been executed against a live Splunk dataset.
+
+## Detection 2 – Failed Logins Followed by Successful Login
+
+### Objective
+Identify accounts with at least three failed login attempts and at least one successful login.
+
+### Splunk Search
+```spl
+index=main sourcetype=csv TargetUserName=alex
+(EventCode=4624 OR EventCode=4625)
+| stats
+    count(eval(EventCode=4625)) as failed_logins
+    count(eval(EventCode=4624)) as successful_logins
+    values(SourceIp) as source_ips
+    by TargetUserName
+| where failed_logins >= 3 AND successful_logins > 0
+```
+
+### Test Results
+- Account: alex
+- Failed logins: 3
+- Successful logins: 2
+- Source IPs: 192.168.1.10 and 203.0.113.50
+
+### Analyst Assessment
+The search identified suspicious authentication activity involving repeated failed logins and successful logins.
+
+Further investigation is required. The available sample data does not prove account compromise or establish that the successful login was related to the failed attempts.
+
+### Status
+Tested successfully using fictional training data.
