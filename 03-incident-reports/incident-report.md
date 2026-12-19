@@ -155,7 +155,55 @@ Suspicious authentication activity identified. Account compromise is not confirm
 ### Status
 Open – further investigation required.
 
+## 13. Final SOC Investigation Summary
 
+### Incident Title
+Suspicious Authentication Activity – User Alex
+
+### Incident Overview
+A review of sample Windows-style security events identified repeated failed login attempts against the account `alex`.
+
+### Evidence Collected
+- Two successful logon events (Event ID 4624).
+- Three failed logon events (Event ID 4625).
+- Three failed attempts originated from 203.0.113.50.
+- Successful logons originated from 192.168.1.10.
+
+### Timeline
+| Time | Event ID | Activity |
+|---|---|---|
+| 09:00 | 4624 | Successful logon |
+| 09:03 | 4625 | Failed logon |
+| 09:04 | 4625 | Failed logon |
+| 09:05 | 4625 | Failed logon |
+| 09:08 | 4624 | Successful logon |
+
+### Detection Method
+Splunk search identifying three or more failed logins against one account from the same source IP.
+
+### MITRE ATT&CK Mapping
+- Technique: T1110 – Brute Force
+- Tactic: Credential Access
+- Confidence: Tentative
+
+### Risk Assessment
+Suspicious authentication activity requiring further investigation.
+
+### Recommended Actions
+- Verify login activity with the account owner.
+- Review additional authentication records.
+- Investigate the source IP using appropriate threat intelligence.
+- Check for unusual account changes.
+- Escalate if further evidence supports compromise.
+
+### Final Analyst Decision
+The available evidence identifies suspicious authentication activity but does not confirm account compromise.
+
+### Investigation Status
+Open – further investigation required.
+
+### Data Limitation
+This investigation used a fictional CSV training dataset, not genuine Windows Security logs. Findings are for educational purposes only.
 
 
 
