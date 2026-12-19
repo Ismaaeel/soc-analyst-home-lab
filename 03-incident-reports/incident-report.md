@@ -132,6 +132,29 @@ Low – additional evidence is required.
 ### Investigation Note
 MITRE ATT&CK mapping helps classify suspicious behaviour. It does not independently prove that an attack occurred.
 
+## 12. Authentication Activity Investigation
+
+### Findings
+- Two successful logons were recorded for `alex`.
+- Both successful logons came from `192.168.1.10`.
+- Three failed logons were recorded for `alex`.
+- All failed logons came from `203.0.113.50`.
+
+### Analyst Assessment
+The authentication pattern is suspicious because failed login attempts originated from a different IP address than the successful logons.
+
+### Recommended Actions
+- Verify the login activity with the account owner.
+- Review the timing and context of the authentication events.
+- Investigate the source IP using appropriate security intelligence.
+- Check for further suspicious account activity.
+
+### Conclusion
+Suspicious authentication activity identified. Account compromise is not confirmed.
+
+### Status
+Open – further investigation required.
+
 
 
 
