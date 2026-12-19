@@ -26,5 +26,14 @@ Tools will be added as I work through each practical exercise.
 
 ## Learning Approach
 This portfolio contains practical exercises, investigation notes, findings and lessons learned.
+## Training Completed
+
+### Splunk
+- Completed an introductory Splunk training course.
+- Learned the fundamentals of searching and analysing data.
+- Studied Search Processing Language (SPL).
+- Practised examples of security event searches.
+
+
 
 **Status:** In progress — beginner SOC Analyst home lab.
