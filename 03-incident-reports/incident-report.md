@@ -202,6 +202,23 @@ The available evidence identifies suspicious authentication activity but does no
 ### Investigation Status
 Open – further investigation required.
 
+## 14. Splunk Timeline Investigation
+
+### Investigation Evidence
+- Three failed login attempts against alex.
+- Failed attempts occurred between 09:03 and 09:05.
+- A successful login occurred at 09:08.
+- The failed and successful logins used different source IP addresses.
+
+### Splunk Investigation
+Used SPL searches to identify authentication events and arrange them chronologically.
+
+### Analyst Conclusion
+Suspicious authentication activity was identified. However, the available fictional training data does not confirm account compromise or prove that the successful login was related to the failed attempts.
+
+### Investigation Status
+Open – further investigation required.
+
 ### Data Limitation
 This investigation used a fictional CSV training dataset, not genuine Windows Security logs. Findings are for educational purposes only.
 
