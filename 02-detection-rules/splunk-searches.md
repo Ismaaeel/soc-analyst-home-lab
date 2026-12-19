@@ -89,6 +89,40 @@ index=main sourcetype=csv TargetUserName=alex
 
 ### Analyst Assessment
 The search identified suspicious authentication activity involving repeated failed logins and successful logins.
+## Detection 3 – Successful Login After Repeated Failed Attempts
+
+### Objective
+Identify a successful login that occurs after at least three failed login attempts against the same account.
+
+### Splunk Search
+```spl
+index=main sourcetype=csv TargetUserName=alex
+(EventCode=4624 OR EventCode=4625)
+| sort 0 _time
+| streamstats
+    count(eval(EventCode=4625)) as failed_attempts
+| where EventCode=4624 AND failed_attempts >= 3
+| table _time TargetUserName EventCode SourceIp failed_attempts Status
+```
+
+### Test Results
+- Account: alex
+- Successful login: 09:08
+- Event ID: 4624
+- Source IP: 192.168.1.10
+- Previous failed attempts: 3
+- Status: Success
+
+### Analyst Assessment
+The search identified a successful login after three failed login attempts.
+
+This activity is suspicious and requires further investigation. The available sample data does not prove that the successful login was related to the failed attempts or that the account was compromised.
+
+### Detection Method
+Chronological event analysis using Splunk `sort` and `streamstats`.
+
+### Status
+Tested successfully using fictional training data.
 
 Further investigation is required. The available sample data does not prove account compromise or establish that the successful login was related to the failed attempts.
 
