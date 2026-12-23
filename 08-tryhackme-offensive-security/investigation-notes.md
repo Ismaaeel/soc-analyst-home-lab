@@ -75,3 +75,23 @@ that requires further security assessment.
 
 ### Evidence
 See screenshots/dirb-hidden-pages.png
+
+### Troubleshooting and Resolution
+
+**Problem:** The computer displayed a warning indicating that the wrong startup drive had been selected.
+
+**Investigation:** Identified the HDD and SSD and reviewed their roles in the computer.
+
+**Action Taken:** Removed the older mechanical HDD as instructed by the exercise and restarted the computer using the SSD.
+
+**Outcome:** The computer booted successfully and the issue was resolved.
+
+**Status:** Resolved – successful boot confirmed.
+
+### Skills Developed
+
+- Computer hardware identification.
+- SSD and HDD differences.
+- Boot troubleshooting.
+- Identifying and resolving hardware-related issues.
+- Following technical troubleshooting instructions.
