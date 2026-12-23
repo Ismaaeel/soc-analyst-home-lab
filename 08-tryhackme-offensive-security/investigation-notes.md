@@ -50,3 +50,28 @@ Screenshots of completed exercises can be added here, with any sensitive or pers
 - Complete the remaining TryHackMe exercises.
 - Explore common web application vulnerabilities.
 - Continue developing defensive security skills relevant to SOC analysis.
+## Task 3 – Finding Hidden Pages with Dirb
+
+### Tool Used
+Dirb v2.22
+
+### Command
+dirb http://fakebank.thm
+
+### Results
+- /bank-transfer – HTTP 200
+- /images – HTTP 301
+
+### Key Learning
+Directory enumeration helps identify hidden directories
+and accessible web application pages.
+
+HTTP 200 indicates a successful response.
+HTTP 301 indicates a permanent redirect.
+
+### Security Relevance
+Unexpectedly exposed pages may reveal functionality
+that requires further security assessment.
+
+### Evidence
+See screenshots/dirb-hidden-pages.png
